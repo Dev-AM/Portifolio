@@ -1816,7 +1816,7 @@
         </div>
 
         <div class="avatar-actions">
-          <button class="mini-link-btn" onclick="document.getElementById('avatarFileInput').click()">📷 Carregar Avatar</button>
+          <!--button class="mini-link-btn" onclick="document.getElementById('avatarFileInput').click()">📷 Carregar Avatar</button-->
           <button class="mini-link-btn" id="resetAvatarBtn" style="display:none;" onclick="resetAvatar()">↺ Restaurar</button>
         </div>
       </aside>
@@ -3061,22 +3061,31 @@
 
     // Avatar Upload & Persistence (with automatic compression for localStorage)
     function loadSavedAvatar() {
-      const saved = localStorage.getItem('alef_portfolio_avatar');
+      const saved = safeStorageGet('alef_portfolio_avatar');
       if (saved) {
         const img = document.getElementById('avatarImage');
         const fallback = document.getElementById('avatarFallback');
-        img.src = saved;
-        img.style.display = 'block';
-        fallback.style.display = 'none';
-        document.getElementById('resetAvatarBtn').style.display = 'inline-block';
+        const resetBtn = document.getElementById('resetAvatarBtn');
+        if (img) {
+          img.src = saved;
+          img.style.display = 'block';
+        }
+        if (fallback) {
+          fallback.style.display = 'none';
+        }
+        if (resetBtn) {
+          resetBtn.style.display = 'inline-block';
+        }
       }
     }
 
     function handleAvatarFallback() {
-      const saved = localStorage.getItem('alef_portfolio_avatar');
+      const saved = safeStorageGet('alef_portfolio_avatar');
+      const img = document.getElementById('avatarImage');
+      const fallback = document.getElementById('avatarFallback');
       if (!saved) {
-        document.getElementById('avatarImage').style.display = 'none';
-        document.getElementById('avatarFallback').style.display = 'flex';
+        if (img) img.style.display = 'none';
+        if (fallback) fallback.style.display = 'flex';
       }
     }
 
@@ -3177,6 +3186,39 @@
     if (localStorage.getItem('alef_radar_collapsed') === '1') {
       toggleRadarDock();
     }
+
+    function safeStorageGet(key, fallback = null) {
+      try {
+        return localStorage.getItem(key) ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignora bloqueios de armazenamento do navegador
+      }
+    }
+
+    function initCompetenciasDefault() {
+      if (typeof selectSkillDomain === 'function') {
+        selectSkillDomain('dados');
+      }
+    }
+
+    initCompetenciasDefault();
+    document.addEventListener('DOMContentLoaded', initCompetenciasDefault);
+    window.addEventListener('load', initCompetenciasDefault);
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof selectSkillDomain === 'function') {
+        selectSkillDomain('dados');
+      }
+  });
+
   </script>
 </body>
 </html>
