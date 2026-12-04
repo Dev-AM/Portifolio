@@ -458,6 +458,34 @@
       align-items: center;
     }
 
+    .avatar-ring {
+        width: 110px;
+        height: 110px;
+      }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-inner img {
+      width: 95%;
+      /*height: 100%;*/
+      object-fit: cover;
+      /*display: block;*/
+    }
+    /* .avatar-card {
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        padding: 0;
+      } */
     .avatar-card {
       width: 100%;
       max-width: 390px;
@@ -552,6 +580,106 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
+    }
+
+    .avatar-monogram {
+      font-family: var(--font-mono);
+      font-size: 2.1rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .avatar-overlay-hint {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.72);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      padding: 0.75rem;
+    }
+
+    .avatar-ring:hover .avatar-overlay-hint {
+      opacity: 1;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    .stack-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .stack-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .avatar-actions {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mini-link-btn {
+      background: transparent;
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mini-link-btn:hover {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
     }
 
     .stack-pill {
@@ -1680,6 +1808,155 @@
         color: #334155;
       }
     }
+
+    /* Avatar Card (v3 style) */
+    .avatar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.16), transparent 65%);
+      pointer-events: none;
+    }
+
+    .avatar-ring {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.25);
+      margin-bottom: 1rem;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .avatar-ring:hover {
+      transform: scale(1.02);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Floating Collapsible & Draggable Radar Toolbar */
+    .radar-dock {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 950;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      max-width: 310px;
+      width: 280px;
+    }
+
+    .radar-dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--bg-card-hover);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .radar-dock-header:active {
+      cursor: grabbing;
+    }
+
+    .radar-dock-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .radar-toggle-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-solid);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-dock-body {
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .radar-dock.collapsed .radar-dock-body {
+      display: none;
+    }
+
+    .dock-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .dock-btn {
+      flex: 1;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .dock-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
   </style>
 </head>
 <body>
@@ -1909,82 +2186,44 @@
           </div>
         </div>
 
-        <!-- Right Column: 3D Avatar Frame -->
-        <div class="avatar-stage">
-          <div class="avatar-card">
-            <div class="avatar-header-bar">
-              <div class="window-dots">
-                <span style="background:#EF4444"></span>
-                <span style="background:#F59E0B"></span>
-                <span style="background:#10B981"></span>
-              </div>
-              <span>risk_data_agent.profile</span>
-            </div>
-
-            <div class="avatar-viewport" id="avatarViewport">
-              <img id="avatarPreviewImg" style="display:block" src="https://res.cloudinary.com/kuhynznr/image/upload/f_auto,q_auto/Captura_de_tela_2026-12-03_223031" alt="Avatar 3D de Alef Ribeiro de Moura" />
-              <!--img id="avatarPreviewImg" alt="Avatar 3D de Alef Ribeiro de Moura" /-->
-
-              <!-- Isometric Tech & Risk Analyst Illustration (Default Fallback) -->
-              <!-- <svg class="avatar-svg-fallback" viewBox="0 0 320 320" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="deskGrad" x1="40" y1="210" x2="280" y2="290" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#1E293B"/>
-                    <stop offset="1" stop-color="#0F172A"/>
-                  </linearGradient>
-                  <linearGradient id="screenGlow" x1="85" y1="80" x2="235" y2="195" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#38BDF8" stop-opacity="0.35"/>
-                    <stop offset="1" stop-color="#10B981" stop-opacity="0.18"/>
-                  </linearGradient>
-                </defs> -->
-                <!-- Ambient Rings -->
-                <!-- <circle cx="160" cy="155" r="118" stroke="#38BDF8" stroke-opacity="0.18" stroke-dasharray="6 6"/>
-                <circle cx="160" cy="155" r="88" stroke="#10B981" stroke-opacity="0.22"/> -->
-                <!-- Floating Analytics Cards -->
-                <!-- <rect x="34" y="54" width="84" height="46" rx="10" fill="#151E32" stroke="#38BDF8" stroke-opacity="0.45"/>
-                <rect x="44" y="66" width="38" height="6" rx="3" fill="#38BDF8"/>
-                <rect x="44" y="78" width="60" height="5" rx="2.5" fill="#64748B"/>
-                <rect x="44" y="87" width="46" height="5" rx="2.5" fill="#10B981"/>
-
-                <rect x="206" y="46" width="82" height="50" rx="10" fill="#151E32" stroke="#10B981" stroke-opacity="0.5"/>
-                <polyline points="218,82 232,70 246,75 262,58 276,63" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="276" cy="63" r="3.5" fill="#10B981"/> -->
-
-                <!-- Stylized Character Bust -->
-                <!-- <circle cx="160" cy="118" r="28" fill="#E2E8F0"/>
-                <path d="M134 112C134 95 145 86 160 86C175 86 186 95 186 112C182 103 172 99 160 99C148 99 138 103 134 112Z" fill="#0F172A"/> -->
-                <!-- Glasses -->
-                <!-- <rect x="143" y="113" width="14" height="10" rx="3" stroke="#0F172A" stroke-width="2.2" fill="#38BDF8" fill-opacity="0.15"/>
-                <rect x="163" y="113" width="14" height="10" rx="3" stroke="#0F172A" stroke-width="2.2" fill="#38BDF8" fill-opacity="0.15"/>
-                <line x1="157" y1="118" x2="163" y2="118" stroke="#0F172A" stroke-width="2"/> -->
-                <!-- Shoulders / Blazer -->
-                <!-- <path d="M108 202C108 172 130 154 160 154C190 154 212 172 212 202H108Z" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4"/>
-                <path d="M148 155L160 178L172 155" fill="#38BDF8" fill-opacity="0.25"/> -->
-
-                <!-- Laptop / Command Console -->
-                <!-- <rect x="92" y="176" width="136" height="84" rx="12" fill="url(#deskGrad)" stroke="#38BDF8" stroke-width="1.6"/>
-                <rect x="102" y="186" width="116" height="62" rx="7" fill="url(#screenGlow)"/>
-                <circle cx="160" cy="217" r="11" stroke="#38BDF8" stroke-width="2"/>
-                <path d="M155 217L159 221L166 213" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="74" y="260" width="172" height="10" rx="5" fill="#334155"/>
-              </svg> -->
-
-              <!-- <input type="file" id="avatarInput" accept="image/*" hidden />
-              <button type="button" class="avatar-upload-trigger" onclick="document.getElementById('avatarInput').click()" title="Carregar sua imagem de Avatar 3D">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span>Inserir Avatar 3D</span>
-              </button> -->
-            </div>
-
-            <div class="avatar-stack-footer">
-              <div class="stack-pill"><span class="stack-dot" style="background:#38BDF8"></span>Python &amp; SQL</div>
-              <div class="stack-pill"><span class="stack-dot" style="background:#10B981"></span>AWS Glue &amp; Athena</div>
-              <div class="stack-pill"><span class="stack-dot" style="background:#F59E0B"></span>Compliance &amp; CATCHs</div>
-              <div class="stack-pill"><span class="stack-dot" style="background:#A78BFA"></span>GenAI &amp; Copilot</div>
-            </div>
+        <aside class="avatar-card">
+        <!--div class="avatar-ring" onclick="document.getElementById('avatarFileInput').click()" title="Clique para carregar ou trocar seu avatar"-->
+        <div class="avatar-ring">  
+          <div class="avatar-inner" id="avatarContainer">
+            <!--img id="avatarImage" src="avatar.png" alt="Avatar de Alef Ribeiro de Moura" onerror="handleAvatarFallback()" /-->
+            <img
+              id="avatarImage"
+              alt="Avatar de Alef Ribeiro de Moura"
+              onerror="handleAvatarFallback()"
+              src="https://res.cloudinary.com/kuhynznr/image/upload/f_auto,q_auto/Captura_de_tela_2026-12-03_223031"
+            />
           </div>
         </div>
-      </div>
+        <div class="status-badge">
+          <span class="status-pulse"></span>
+          <span>Disponível para Riscos, Dados &amp; IA</span>
+        </div>
+
+        <div class="stack-chips">
+          <span class="stack-chip">Python</span>
+          <span class="stack-chip">SQL / Athena</span>
+          <span class="stack-chip">AWS Glue &amp; S3</span>
+          <span class="stack-chip">GenAI / Copilots</span>
+          <span class="stack-chip">GRC &amp; Cartões</span>
+        </div>
+      </aside>
+        <!-- Right Column: 3D Avatar Frame -->
+        <!-- <div class="avatar-card">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <img id="avatarPreviewImg" src="https://res.cloudinary.com/kuhynznr/image/upload/f_auto,q_auto/Captura_de_tela_2026-12-03_223031" alt="Alef Ribeiro de Moura" />
+            </div>
+          </div>
+          <div style="font-weight:700; font-size:1.05rem; color:var(--text-primary);">Alef Ribeiro de Moura</div>
+          <div style="font-size:0.82rem; color:var(--accent-cyan); font-weight:600; margin-top:2px;">Compliance · OpRisk · Dados &amp; IA</div>
+          <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); margin-top:6px;">Itaú Unibanco · 2a 9m · +100 CATCHs</div>
+        </div> -->
+      <!-- </div> -->
     </section>
 
     <!-- ========================================================================
@@ -2561,6 +2800,35 @@
   </div>
 
   <!-- Toast Feedback -->
+  <!-- Floating Collapsible & Draggable Radar Toolbar -->
+  <div class="radar-dock" id="radarDock">
+    <div class="radar-dock-header" id="radarDockHeader" title="Arraste para mover ou clique para recolher">
+      <div class="radar-dock-title">
+        <span>⚡ RADAR RÁPIDO</span>
+      </div>
+      <button type="button" class="radar-toggle-btn" id="radarDockToggleBtn" aria-label="Recolher ou expandir barra">−</button>
+    </div>
+    <div class="radar-dock-body">
+      <div style="font-size:0.72rem; color:var(--text-muted);">Meus atalhos (arraste pelo topo):</div>
+      <div class="dock-row">
+        <button type="button" class="dock-btn" onclick="setReadingMode(document.documentElement.getAttribute('data-view') === 'executive' ? 'technical' : 'executive')">
+          Alternar Visão
+        </button>
+        <button type="button" class="dock-btn" onclick="document.getElementById('themeToggle').click()">
+          Tema Claro/Escuro
+        </button>
+      </div>
+      <div class="dock-row">
+        <button type="button" class="dock-btn" onclick="window.print()">
+          Gerar PDF Limpo
+        </button>
+        <button type="button" class="dock-btn" onclick="copyEmail()">
+          Copiar E-mail
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">E-mail copiado para a área de transferência!</div>
 
   <!-- ========================================================================
@@ -3189,6 +3457,77 @@
         printImg.src = srcImg.getAttribute('src');
         printImg.style.display = 'block';
       }
+    })();
+
+
+    // 12. DRAGGABLE & COLLAPSIBLE RADAR RÁPIDO DOCK
+    (function initRadarDock() {
+      const dock = document.getElementById('radarDock');
+      const header = document.getElementById('radarDockHeader');
+      const toggleBtn = document.getElementById('radarDockToggleBtn');
+      if (!dock || !header || !toggleBtn) return;
+
+      let isDragging = false;
+      let hasMoved = false;
+      let startX = 0, startY = 0;
+      let initialLeft = 0, initialTop = 0;
+
+      function toggleCollapse() {
+        dock.classList.toggle('collapsed');
+        toggleBtn.textContent = dock.classList.contains('collapsed') ? '+' : '−';
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleCollapse();
+      });
+
+      function onPointerDown(e) {
+        if (e.target === toggleBtn) return;
+        isDragging = true;
+        hasMoved = false;
+        const rect = dock.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        startX = clientX;
+        startY = clientY;
+        dock.style.right = 'auto';
+        dock.style.bottom = 'auto';
+        dock.style.left = initialLeft + 'px';
+        dock.style.top = initialTop + 'px';
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) hasMoved = true;
+        if (!hasMoved) return;
+        const maxLeft = window.innerWidth - dock.offsetWidth - 8;
+        const maxTop = window.innerHeight - dock.offsetHeight - 8;
+        const nextLeft = Math.max(8, Math.min(maxLeft, initialLeft + dx));
+        const nextTop = Math.max(8, Math.min(maxTop, initialTop + dy));
+        dock.style.left = nextLeft + 'px';
+        dock.style.top = nextTop + 'px';
+      }
+
+      function onPointerUp() {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!hasMoved) toggleCollapse();
+      }
+
+      header.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      header.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
     })();
 
   </script>
